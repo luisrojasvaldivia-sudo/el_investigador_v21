@@ -1,0 +1,21 @@
+mapelites_surrogate 0 {'qd_score': 81.18563026006801, 'coverage': 29, 'max_fitness': -1.9867717342662448, 'min_monomials': 97} 3s cache=2381
+mapelites_surrogate 1 {'qd_score': 60.895517683285775, 'coverage': 22, 'max_fitness': -2.0492180226701815, 'min_monomials': 112} 7s cache=2423
+mapelites_surrogate 2 {'qd_score': 81.40271351476167, 'coverage': 29, 'max_fitness': -1.9731278535996986, 'min_monomials': 94} 14s cache=2467
+mapelites_surrogate 3 {'qd_score': 70.57028980461682, 'coverage': 25, 'max_fitness': -1.99563519459755, 'min_monomials': 99} 22s cache=2511
+mapelites_surrogate 4 {'qd_score': 72.92910520844794, 'coverage': 26, 'max_fitness': -2.0453229787866576, 'min_monomials': 111} 29s cache=2560
+mapelites_surrogate 5 {'qd_score': 62.59341858104992, 'coverage': 22, 'max_fitness': -1.9731278535996986, 'min_monomials': 94} 35s cache=2598
+mapelites_surrogate 6 {'qd_score': 68.75993852675307, 'coverage': 25, 'max_fitness': -2.0453229787866576, 'min_monomials': 111} 40s cache=2635
+mapelites_surrogate 7 {'qd_score': 55.578079762330816, 'coverage': 20, 'max_fitness': -2.03342375548695, 'min_monomials': 108} 43s cache=2674
+mapelites_surrogate 8 {'qd_score': 90.06709159245153, 'coverage': 32, 'max_fitness': -1.9637878273455553, 'min_monomials': 92} 46s cache=2715
+mapelites_surrogate 9 {'qd_score': 70.88610403477632, 'coverage': 25, 'max_fitness': -2.0, 'min_monomials': 100} 48s cache=2757
+mapelites 0 {'qd_score': 82.32331532369052, 'coverage': 32, 'max_fitness': -2.0043213737826426, 'min_monomials': 101} 48s cache=2757
+mapelites 1 {'qd_score': 64.2228839347155, 'coverage': 26, 'max_fitness': -2.113943352306837, 'min_monomials': 130} 48s cache=2757
+mapelites 2 {'qd_score': 89.90439551142383, 'coverage': 34, 'max_fitness': -2.089905111439398, 'min_monomials': 123} 48s cache=2757
+mapelites 3 {'qd_score': 75.65629632588818, 'coverage': 28, 'max_fitness': -2.0293837776852097, 'min_monomials': 107} 48s cache=2757
+mapelites 4 {'qd_score': 87.95630936916257, 'coverage': 33, 'max_fitness': -2.0718820073061255, 'min_monomials': 118} 48s cache=2757
+mapelites 5 {'qd_score': 55.402789594227706, 'coverage': 22, 'max_fitness': -2.075546961392531, 'min_monomials': 119} 48s cache=2757
+mapelites 6 {'qd_score': 66.84263296313523, 'coverage': 26, 'max_fitness': -2.075546961392531, 'min_monomials': 119} 48s cache=2757
+mapelites 7 {'qd_score': 83.21321836903184, 'coverage': 32, 'max_fitness': -1.9777236052888478, 'min_monomials': 95} 50s cache=2758
+mapelites 8 {'qd_score': 75.657372287807, 'coverage': 29, 'max_fitness': -2.060697840353612, 'min_monomials': 115} 50s cache=2758
+mapelites 9 {'qd_score': 88.41314226729835, 'coverage': 33, 'max_fitness': -2.0253058652647704, 'min_monomials': 106} 50s cache=2758
+done

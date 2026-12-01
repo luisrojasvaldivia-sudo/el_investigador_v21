@@ -1,0 +1,98 @@
+\section{Results}\label{sec:results}
+
+\subsection{Antihydra, the Hydra Family and the Coin-Flip Model}\label{sec:res-antihydra}
+We ran the rule for $3\times10^{5}$ steps (Figure~\ref{fig:counter}). The counter never went below $0$; it ends at $c=149\,424$ with $150\,192$ odd values, a fraction $O_N/N=0.5006$, and $h$ has $175\,492$ bits, which is $\log_2(3/2)\,N+3$. From about $N=100$ on, the counter tracks $N/2$.
+
+\begin{figure}[H]
+\includegraphics[width=0.92\textwidth]{fig1_antihydra_counter}
+\caption{Antihydra rule for $3\times10^{5}$ steps. (\textbf{Left}) counter $c_N$ against $N/2$. (\textbf{Right}) fraction of odd values. Sampled at logarithmically spaced steps.}
+\label{fig:counter}
+\end{figure}
+
+The value $N/2$ is what a coin-flip model predicts. If the parities of $h_k$ behave like fair coins, the counter is a random walk with steps $+2$ and $-1$ of equal probability, and the probability $q$ of ever reaching $-1$ from $c=0$ satisfies $q=\tfrac12+\tfrac12q^{3}$: the walk hits $-1$ at once with probability $\tfrac12$, or climbs to $2$ and must then descend three levels, each with probability $q$. The root in $(0,1)$ is $q=(\sqrt5-1)/2\approx0.6180$, and from a counter $c$ the probability is $q^{\,c+1}$. Two checks support the model. Of the starting values $1\le h_0\le3000$, $1853$ halt within $2000$ steps, a fraction $0.6177$; the latest halts at $N=73$, every odd $h_0$ halts at $N=1$, and every halting time is $\equiv1\pmod3$ as~\eqref{eq:halt} requires. With $c=2^{37}$, half of the $2^{38}$ steps simulated by bbchallenge, the decimal exponent of $q^{\,c+1}$ is $(2^{37}+1)\log_{10}q=-28\,723\,042\,565$, the exponent published on the wiki, to the last digit. Both checks are consistent with equidistributed parities; neither proves it, and the hydra family is a different ensemble from the single orbit of Antihydra.
+
+On all $1853$ halting instances the horizon-free system of Proposition~\ref{prop:expdio} is satisfied by the witness built from the trajectory: the four polynomial equations and the two exponentials vanish and both Lucas conditions hold (file \texttt{hydra\_family.csv}, column \texttt{expdio\_sound}). The largest instance has $B=2^{80}$ and $H$ of about 5900 bits.
+
+\subsection{The Exhaustive Set at $N=7$}
+Of the 4368 feasible designs, 4360 were expanded (CPU time 2151~s) and 8 exceeded the 2.5~GB memory cap; the 8 are aggregated designs ending in a three-step block (\texttt{1-1-1-1-3}) with substitution in the middle, whose single squared polynomial has degree 16 in up to seven unknowns, and their cells $(7,16)$, $(8,16)$ and $(14,16)$ are occupied by designs with 76 to 123 monomials. They cannot improve the front: in each of them the only equation of degree 8 is the final residue constraint, whose top homogeneous part is the eighth power of a linear form in five unknowns, so the degree-16 part of the aggregated polynomial is the sixteenth power of that form, with $\binom{20}{4}=4845$ monomials that nothing else in the sum of squares can cancel. The closed form~\eqref{eq:size} agreed with the expansion in every one of the 4360 cases, and the witness of the instance $h_0=10$ made every equation vanish in every case.
+
+\begin{figure}[H]
+\includegraphics[width=0.8\textwidth]{fig2_landscape_N7}
+\caption{Exhaustive set at $N=7$: best monomial count in each occupied $(\nu,\delta)$ cell (89 cells).}
+\label{fig:landscape}
+\end{figure}
+
+The designs occupy 89 cells (Figure~\ref{fig:landscape}). The Pareto front in $(\nu,\delta,\text{monomials})$ has 22 points (Table~\ref{tab:pareto7}). The smallest system has 61 monomials at $(\nu,\delta)=(10,4)$ and again at $(11,4)$: one two-step block followed by five single steps, sum counter, no aggregation. Three unknowns suffice at $\delta=16$ with 128 monomials (a four-step block followed by a three-step block, 66-bit coefficients). Degree $2$ needs at least $\nu=7$ (126 monomials, all steps substituted) and reaches 63 monomials at $\nu=11$. No design with $\nu\le5$ has fewer than 80 monomials. As one polynomial, the smallest sizes are $(9,4)$ with 125 monomials and $(14,16)$ with 120. The running counter appears nowhere on the front: linearity in the counters buys nothing that the sum counter does not already give.
+
+\begin{table}[H]
+\caption{Pareto front of the exhaustive $N=7$ set (minimal in $\nu$, $\delta$ and monomials). Flags: substitution bit per block, in block order / counter style / \emph{sys} for a system, \emph{agg} for one polynomial.}
+\label{tab:pareto7}
+\small
+\input{tables/tab_pareto_N7}
+\end{table}
+
+\subsection{Size as a Function of the Horizon}
+Table~\ref{tab:horizon} gives four reference designs for $N$ up to $22$. With single-step blocks and fresh unknowns the system has $\nu=2N-1$, $\delta=2$ and $10N-5$ monomials, all coefficients below $2^{6}$; aggregation keeps $\nu$, doubles $\delta$ and multiplies the monomials by about $N/4$. Substituting every intermediate value halves the unknowns to $\nu=N$ at degree $2$, but the monomial count then grows as $N^{2.6}$ (fitted on $10\le N\le22$: 295 at $N=10$, 2321 at $N=22$), because each parity constraint is the square of a linear form in all previous unknowns. Unknowns are cheapest to remove by substitution at low degree; degree is cheapest to lower by splitting blocks. The front of Table~\ref{tab:pareto7} shows the two prices in detail.
+
+\begin{table}[H]
+\caption{Reference designs as a function of the horizon $N$: $(\nu,\delta,\text{monomials})$.}
+\label{tab:horizon}
+\small
+\input{tables/tab_horizon}
+\end{table}
+
+\subsection{Searchers Under Two Accountings}\label{sec:res-search}
+Tables~\ref{tab:qd7} and~\ref{tab:qd7p} give the results at $N=7$ under genotype and proposal accounting; Tables~\ref{tab:qd10} and~\ref{tab:qd10p} do the same at $N=10$. Figure~\ref{fig:traces} shows the traces at $N=10$.
+
+\begin{table}[H]
+\caption{$N=7$, genotype accounting, budget 120, 30 seeds. Median [Q1, Q3]; in parentheses the Holm-adjusted Wilcoxon $p$-value against MAP-Elites. Pareto points: of the 22 exact Pareto triples, those present in the archive with their optimal value. The last three columns are means per run.}
+\label{tab:qd7}
+\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/tab_qd_N7_v3}}
+\end{table}
+
+\begin{table}[H]
+\caption{$N=7$, proposal accounting, budget 120 proposals, 30 seeds. Same format as Table~\ref{tab:qd7}.}
+\label{tab:qd7p}
+\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/tab_qd_N7_prop_v3}}
+\end{table}
+
+\begin{table}[H]
+\caption{$N=10$, cap $\delta\le12$, genotype accounting, budget 80, 20 seeds.}
+\label{tab:qd10}
+\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/tab_qd_N10_v3}}
+\end{table}
+
+\begin{table}[H]
+\caption{$N=10$, proposal accounting, budget 80 proposals, 20 seeds.}
+\label{tab:qd10p}
+\footnotesize
+\resizebox{\textwidth}{!}{\input{tables/tab_qd_N10_prop_v3}}
+\end{table}
+
+\begin{table}[H]
+\caption{Proposals, repeated proposals and restarts per run (means over seeds) for every horizon, accounting and searcher.}
+\label{tab:counts}
+\footnotesize
+\input{tables/tab_counts_v3}
+\end{table}
+
+\begin{figure}[H]
+\includegraphics[width=0.92\textwidth]{fig3_qd_traces_N10}
+\caption{QD-score and coverage against charged evaluations at $N=10$ under genotype accounting (median and interquartile range over 20 seeds).}
+\label{fig:traces}
+\end{figure}
+
+The accounting decides the verdict on H-b; Table~\ref{tab:counts} gives the counts behind it. Under genotype accounting at $N=7$, greedy ascent made 6485 proposals per run on average, 6365 of them repeated, and restarted 62 times, all free; it still trailed MAP-Elites on QD-score (128 against 137, $p=0.002$) and coverage (44 against 48.5 cells, $p<10^{-3}$), but it found the global minimum of 61 monomials in 28 of 30 seeds against a median of 64 for MAP-Elites, and it recovered more exact Pareto points (7 against 4, $p<10^{-4}$). Under proposal accounting the free exploration disappears: greedy ascent falls to a QD-score of 87 and 30 cells, MAP-Elites keeps 113 and 41 cells, and the Pareto count no longer separates them ($3.5$ against $4$, $p=0.026$ in favour of greedy, with 61 monomials still found by every greedy run). H-a holds at $N=7$ under both accountings.
+
+At $N=10$ under genotype accounting MAP-Elites and greedy ascent cannot be separated on QD-score ($83.9$ against $84.3$, adjusted $p=0.066$) or coverage ($32$ against $31.5$, $p=0.23$), both exceed random search ($p\le0.001$), and greedy ascent finds smaller systems ($91.5$ against $112$ monomials, $p<10^{-3}$); here greedy made 186 proposals per run, 106 repeated, with 0.1 restarts. Under proposal accounting with a budget of 80 proposals, MAP-Elites expanded 69 distinct designs, greedy 61 and random 78, and no difference in QD-score or coverage survives the Holm correction (all adjusted $p\ge0.13$); greedy still finds the smallest systems ($104$ against $119$, $p=0.02$). H-a is therefore confirmed at $N=7$ and at $N=10$ under genotype accounting, and not confirmed at $N=10$ under proposal accounting with 80 proposals; H-b is confirmed only at $N=7$ under proposal accounting. The best design found at $N=10$ has 91 monomials at $(\nu,\delta)=(16,4)$, a two-step block followed by single steps with one substitution.
+
+We read these numbers as follows. The design space is small and smooth under our mutations, and a single lineage with repeated proposals visits the good region quickly; when repeats are free it also fills cells, when they are charged it does not. MAP-Elites spends part of its budget on cells whose elite it never improves, which is why it recovers fewer exact Pareto points than it occupies cells. Illumination pays against random sampling, as in the discrete benchmarks reviewed in~\cite{Rojas2026Quality}; whether it pays against a hill climber depends on what a proposal costs, and at this scale the symbolic expansion is the cost, so genotype accounting is the one that matters.
+
+\subsection{Surrogate}\label{sec:res-surrogate}
+On the 30\% hold-out of the exhaustive $N=7$ set the perceptron predicts the decimal logarithm of the monomial count with $R^2=0.575$ and a mean absolute error of $0.177$ (a factor $1.5$ in monomials), against $R^2=0.530$ for ridge regression on the same features. A model trained at $N=7$ alone does not transfer: on the designs evaluated at $N=10$ it has $R^2=-1.00$. Trained on $N=7$ plus 700 of the 1000 disjoint $N=10$ designs, it reaches $R^2=0.518$ on the other 300 (error $0.143$). The features bound what any model can do: the 4360 designs at $N=7$ map to 584 distinct feature vectors, 480 of which contain designs with different monomial counts (mean spread $0.57$ decades). \input{tables/surrogate_sentence}
+
+\subsection{Position in the $(\nu,\delta)$ Grid}
+For halting at step $N=7$ the rule of Antihydra admits a system with $(\nu,\delta)=(3,16)$ and 128 monomials, or one polynomial with $(9,4)$ and 125 monomials; for halting at step $N=10$ a system with 91 monomials at $(16,4)$. For halting at any time the horizon-free system has nine unknowns, two exponentials and two binomial coefficients. Over $\N$ the universal pairs of Jones give one polynomial, horizon-free, with $(58,4)$ or $(9,\,1.6\times10^{45})$; the integer pair of~\cite{Bayer2025Diophantine} corresponds, after conversion, to sizes our designs do not reach, since $(3,16)$ over $\N$ becomes $(12,32)$ over $\Z$. The three objects answer different questions and we do not rank them. What the comparison shows is the price of each property: dropping the horizon costs exponentials, and dropping the exponentials costs the degree of a universal pair.

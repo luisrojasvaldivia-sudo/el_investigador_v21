@@ -41,6 +41,8 @@ class Evaluator:
         self.cache, self.h0, self.surrogate = cache, h0, surrogate
         self.cache_only = cache_only
         self.failed = 0
+        self.proposals = 0          # feasible candidates handed to the evaluator (repeated or not)
+        self.repeated = 0           # candidates already seen in this run
         self.evaluations = 0
         self.seen = set()
 
@@ -56,9 +58,12 @@ class Evaluator:
 
     def __call__(self, g):
         k = Cache.key(g)
+        self.proposals += 1
         if k not in self.seen:
             self.seen.add(k)
             self.evaluations += 1
+        else:
+            self.repeated += 1
         s = self.cache.get(g)
         if s is None:
             try:
@@ -117,16 +122,27 @@ def _propose(gen, ev, rng, n_cand):
 
 
 def run(algorithm: str, N: int, ev: Evaluator, budget: int, seed: int,
-        n_init: int = 20, batch: int = 10, n_cand: int = 1, trace_every: int = 10):
+        n_init: int = 20, batch: int = 10, n_cand: int = 1, trace_every: int = 10,
+        accounting: str = "genotype"):
+    """accounting: 'genotype' charges one unit per distinct genotype expanded;
+    'proposal' charges one unit per feasible candidate handed to the evaluator."""
     rng = np.random.default_rng(seed)
     arch = Archive()
     trace = []
     best = None
-    stall = 0          # proposals since the last new evaluation; forces a random restart
-    while ev.evaluations < budget:
+    stall = 0          # proposals since the last new evaluation
+    ev.restarts = 0
+    restart = False
+    spent = lambda: ev.evaluations if accounting == "genotype" else ev.proposals
+    while spent() < budget:
         before = ev.evaluations
-        if algorithm == "random" or len(arch.cells) < n_init or stall > 100:
+        if stall > 100:
+            ev.restarts += 1
+            stall = 0
+            restart = True
+        if algorithm == "random" or len(arch.cells) < n_init or restart:
             g = _propose(lambda: random_genotype(N, rng), ev, rng, n_cand)
+            restart = False
         elif algorithm == "mapelites":
             parent = arch.random_elite(rng)
             g = _propose(lambda: mutate(parent, rng), ev, rng, n_cand)
@@ -146,6 +162,6 @@ def run(algorithm: str, N: int, ev: Evaluator, budget: int, seed: int,
         f = fitness(size)
         if best is None or f > best[0]:
             best = (f, g)
-        if ev.evaluations % trace_every == 0:
-            trace.append((ev.evaluations, arch.metrics()))
+        if spent() % trace_every == 0:
+            trace.append((spent(), arch.metrics()))
     return arch, trace
