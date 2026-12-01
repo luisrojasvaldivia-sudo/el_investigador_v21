@@ -1,0 +1,6 @@
+sympy>=1.14
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.6
+matplotlib>=3.9
+pytest>=8

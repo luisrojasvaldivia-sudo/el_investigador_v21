@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, cite the repository and the associated article."
+title: "antihydra-diophantine: block and exponential-Diophantine encodings of Antihydra halting with quality-diversity illumination of the (nu, delta) grid"
+authors:
+  - family-names: Rojas-Valdivia
+    given-names: Luis
+    affiliation: "Escuela de Ingeniería de Construcción y Transporte, Pontificia Universidad Católica de Valparaíso"
+    orcid: "https://orcid.org/0009-0005-8935-7595"
+  - family-names: García
+    given-names: José
+    affiliation: "Escuela de Ingeniería de Construcción y Transporte, Pontificia Universidad Católica de Valparaíso"
+    orcid: "https://orcid.org/0000-0003-3126-8352"
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT

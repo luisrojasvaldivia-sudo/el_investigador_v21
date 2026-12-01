@@ -1,0 +1,85 @@
+\section{Results}\label{sec:results}
+
+\subsection{Antihydra and the hydra family}
+We ran the rule for $3\times10^{5}$ steps (Figure~\ref{fig:counter}). The counter never went below $0$; it ends at $c=149\,424$ with $150\,192$ odd values, a fraction $O_N/N=0.5006$, and $h$ has $175\,492$ bits. The counter tracks $N/2$ from about $N=100$ on, which is what one expects if the parities behaved like fair coin flips (each step adds $2$ or $-1$ with equal probability, mean $1/2$). Nothing in this prefix suggests halting, in agreement with the $2^{38}$ steps reported by bbchallenge, and nothing in it proves anything either.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{fig1_antihydra_counter}
+\caption{Antihydra rule for $3\times10^{5}$ steps. Left: counter $c_N$ against $N/2$. Right: fraction of odd values. Sampled at logarithmically spaced steps; file \texttt{antihydra\_trajectory.csv}.}
+\label{fig:counter}
+\end{figure}
+
+Of the starting values $1\le h_0\le3000$, $1\,853$ halt within $2\,000$ steps, the latest at $N=73$; every odd $h_0$ halts at $N=1$ and every halting time is $\equiv1\pmod3$, as \eqref{eq:halt} requires. On all $1\,853$ halting instances the horizon-free system of Proposition~\ref{prop:expdio} is satisfied by the witness built from the trajectory: the four polynomial equations and the two exponentials vanish and both Lucas conditions hold (file \texttt{hydra\_family.csv}, column \texttt{expdio\_sound}). The largest instance has $B=2^{80}$ and $H$ of about $5\,900$ bits.
+
+\subsection{The exhaustive landscape at $N=7$}
+Of the $4\,368$ feasible genotypes, $4\,360$ were expanded (CPU time $2\,151$~s) and $8$ exceeded a 2.5~GB memory cap during expansion and are excluded; all $8$ are aggregated designs ending in a three-step block (\texttt{1-1-1-1-3}) with substitution in the middle, whose single squared polynomial has degree 16 in up to seven unknowns. The closed form \eqref{eq:size} agreed with the expansion in every one of the $4\,360$ cases, and the witness of the instance $h_0=10$ made every equation vanish in every case.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{fig2_landscape_N7}
+\caption{Exhaustive landscape at $N=7$: best monomial count in each occupied $(\nu,\delta)$ cell (89 cells). File \texttt{exhaustive\_N7.csv}.}
+\label{fig:landscape}
+\end{figure}
+
+The landscape occupies $89$ cells (Figure~\ref{fig:landscape}). The Pareto front in $(\nu,\delta,\text{monomials})$ has 22 points (Table~\ref{tab:pareto7}). The smallest system has $61$ monomials at $(\nu,\delta)=(10,4)$ and again at $(11,4)$: one two-step block followed by five single steps, fresh unknowns, sum counter, no aggregation. The fewest unknowns is $\nu=3$, reached only at $\delta=16$ with $128$ monomials (a four-step block followed by a three-step block); the lowest degree, $\delta=2$, needs at least $\nu=7$ ($126$ monomials, all steps substituted) and reaches $63$ monomials at $\nu=11$. The front is convex in the sense that going from $(11,2)$ to $(3,16)$ costs a factor of two in monomials while removing eight unknowns, and no design with $\nu\le5$ has fewer than $80$ monomials.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pareto front of the exhaustive $N=7$ landscape (minimal in $\nu$, $\delta$ and monomials). Flags: substitution bits per block / counter / system (\emph{sys}) or one polynomial (\emph{agg}).}
+\label{tab:pareto7}
+\input{tables/tab_pareto_N7}
+\end{table}
+
+\subsection{Size as a function of the horizon}
+Table~\ref{tab:horizon} gives four reference designs for $N$ up to $22$. With single-step blocks and fresh unknowns the system has $\nu=2N-1$, $\delta=2$ and $10N-5$ monomials, all coefficients below $2^{6}$; aggregation into one polynomial keeps $\nu$, doubles $\delta$ and multiplies the monomials by about $N/4$. Substituting every intermediate value halves the unknowns to $\nu=N$ at degree $2$, but the monomial count then grows roughly quadratically in $N$ (295 at $N=10$, 2\,321 at $N=22$), because each parity constraint is a square of a linear form in all previous unknowns. The cheapest way to buy unknowns is therefore substitution at low degree, and the cheapest way to buy degree is to pack steps into blocks, which is what the Pareto front at $N=7$ shows in detail.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Reference designs as a function of the horizon $N$ ($h_0=8$): $(\nu,\delta,\text{monomials})$.}
+\label{tab:horizon}
+\input{tables/tab_horizon}
+\end{table}
+
+\subsection{Illumination: MAP-Elites against random search and greedy ascent}
+At $N=7$ (budget 120 evaluations, 30 seeds, Table~\ref{tab:qd7}) MAP-Elites reached a median QD-score of $137$ against $109$ for random search and $127$ for greedy ascent, and a median coverage of $48.5$ of the $89$ cells ($55\,\%$) against $39$ and $43$; both differences are significant (Wilcoxon, $p<0.002$), and MAP-Elites is ahead of random search in all 30 seeds. Greedy ascent, which restarts from a random genotype when its neighbourhood is exhausted, found the global minimum of $61$ monomials in every seed; MAP-Elites found a median of $64$ and random search $68.5$.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{$N=7$, budget 120, 30 seeds. Median [Q1, Q3]; in parentheses the Wilcoxon $p$-value against MAP-Elites and the fraction of seeds in which MAP-Elites is ahead.}
+\label{tab:qd7}
+\input{tables/tab_qd_N7}
+\end{table}
+
+At $N=10$ (cap $\delta\le12$, budget 80, 20 seeds, Table~\ref{tab:qd10}, Figure~\ref{fig:traces}) the picture changes. MAP-Elites and greedy ascent are indistinguishable on coverage ($32$ against $31.5$ cells, $p=0.23$) and greedy ascent is slightly ahead on QD-score ($84.3$ against $83.9$, $p=0.033$, ahead in 16 of 20 seeds); both beat random search on both metrics ($p<0.0003$). On the best monomial count greedy ascent is clearly better: $91.5$ against $112$ for MAP-Elites ($p<10^{-4}$, in every seed). The best design found at $N=10$ has $91$ monomials at $(\nu,\delta)=(16,4)$, again a two-step block followed by single steps with one substitution.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{$N=10$, cap $\delta\le12$, budget 80, 20 seeds. Same format as Table~\ref{tab:qd7}.}
+\label{tab:qd10}
+\input{tables/tab_qd_N10}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{fig3_qd_traces_N10}
+\caption{QD-score and coverage against evaluations at $N=10$ (median and interquartile range over 20 seeds).}
+\label{fig:traces}
+\end{figure}
+
+We read these numbers as follows. The design space is small and its fitness landscape is smooth under our mutations: a single lineage with restarts visits the good region quickly and, since every evaluated genotype is credited to the archive, it also fills cells. Illumination pays against random sampling, as in the discrete benchmarks reviewed by \citet{Rojas2026Quality}, but at this scale it does not pay against a well-restarted hill climber, and it costs about $20\,\%$ in the best size found.
+
+\subsection{Surrogate}
+On the held-out $30\,\%$ of the $N=7$ landscape the MLP predicts $\log_{10}(\text{monomials})$ with $R^2=0.575$ and a mean absolute error of $0.177$ (a factor $1.5$ in monomials), against $R^2=0.530$ for ridge regression on the same features. Transfer to $N=10$ fails: on the $2\,341$ genotypes evaluated by the searches the model trained at $N=7$ has $R^2=-1.00$ and an error of $0.355$. Trained on $N=7$ plus $70\,\%$ of the $N=10$ evaluations, it reaches $R^2=0.643$ on the remaining $30\,\%$ (error $0.134$). The features are counts and degrees, and what changes between horizons is how monomials multiply through substitution chains, which a model fitted at one horizon does not see.
+
+Surrogate-assisted MAP-Elites at $N=10$ (five candidates per slot, same budget of 80 real evaluations, 20 seeds; Table~\ref{tab:qdsurr}) finds smaller systems than plain MAP-Elites ($96.5$ against $112$ monomials, $p=4\times10^{-4}$, better in 19 of 20 seeds) and covers fewer cells ($26$ against $32$, $p=0.001$), with a lower QD-score ($72.9$ against $83.9$, $p=0.036$). The surrogate ranks candidates by predicted fitness only, so it steers the proposals toward the dense low-monomial region and away from the cells that illumination is meant to fill. A descriptor-aware acquisition rule would be the obvious repair; we did not test one.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{$N=10$, surrogate-assisted against plain MAP-Elites, 20 seeds. Same format as Table~\ref{tab:qd7}.}
+\label{tab:qdsurr}
+\input{tables/tab_qd_N10_surr}
+\end{table}
+
+\subsection{Position in the $(\nu,\delta)$ grid}
+For halting at step $N=7$ Antihydra's rule admits a system with $(\nu,\delta)=(3,16)$ and $128$ monomials, or, as one polynomial, $(9,4)$ with $125$ monomials and $(14,16)$ with $120$. For halting at any time the horizon-free system has nine unknowns, two exponentials and two binomial coefficients. The universal pair $(11,\Delta_\Z)$ of \citet{Bayer2025Diophantine} gives a single polynomial, horizon-free, with $\Delta_\Z\approx1.7\times10^{63}$. The three objects answer different questions and we do not rank them; what the comparison shows is the price of each property: dropping the horizon costs exponentials, dropping the exponentials costs the degree of a universal pair.

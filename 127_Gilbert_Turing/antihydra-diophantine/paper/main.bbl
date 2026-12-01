@@ -1,0 +1,133 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bayer and David(2025)]{Bayer2025Formal}
+Jonas Bayer and Marco David.
+\newblock {A Formal Proof of Complexity Bounds on Diophantine Equations}.
+\newblock In \emph{16th International Conference on Interactive Theorem Proving
+  (ITP 2025), LIPIcs}. Schloss Dagstuhl -- Leibniz-Zentrum für Informatik,
+  2025.
+\newblock \doi{10.4230/lipics.itp.2025.3}.
+
+\bibitem[Bayer et~al.(2025)Bayer, David, Hassler, Matiyasevich, and
+  Schleicher]{Bayer2025Diophantine}
+Jonas Bayer, Marco David, Malte Hassler, Yuri Matiyasevich, and Dierk
+  Schleicher.
+\newblock Diophantine equations over {$\mathbb{Z}$}: universal bounds and
+  parallel formalization.
+\newblock arXiv preprint arXiv:2506.20909, 2025.
+
+\bibitem[Davis et~al.(1976)Davis, Matijasevič, and Robinson]{Davis1976Hilbert}
+Martin Davis, Yuri Matijasevič, and Julia Robinson.
+\newblock {Hilbert's tenth problem: Diophantine equations: positive aspects of
+  a negative solution}.
+\newblock In \emph{Proceedings of Symposia in Pure Mathematics}, volume~28,
+  pages 323--378. American Mathematical Society, 1976.
+\newblock \doi{10.1090/pspum/028.2/0432534}.
+
+\bibitem[Dos~Santos et~al.(2026)Dos~Santos, Veeriah, Havrilla, Bolt, Zuzic,
+  Singh, and Zahavy]{DosSantos2026Limits}
+Marco Dos~Santos, Vivek Veeriah, Alex Havrilla, Andrew Bolt, Goran Zuzic,
+  Satinder Singh, and Tom Zahavy.
+\newblock {At the Limits of Computability: Steps Towards Autonomous AI
+  Discovery on the Busy Beaver Frontier}.
+\newblock arXiv preprint arXiv:2610.22603, 2026.
+
+\bibitem[Fontaine et~al.(2020)Fontaine, Togelius, Nikolaidis, and
+  Hoover]{Fontaine2020Covariance}
+Matthew~C. Fontaine, Julian Togelius, Stefanos Nikolaidis, and Amy~K. Hoover.
+\newblock Covariance matrix adaptation for the rapid illumination of behavior
+  space.
+\newblock In \emph{Proceedings of the 2020 Genetic and Evolutionary Computation
+  Conference}, pages 94--102. ACM, 2020.
+\newblock \doi{10.1145/3377930.3390232}.
+
+\bibitem[Gasarch(2021)]{Gasarch2021HilbertS}
+William Gasarch.
+\newblock {Hilbert's Tenth Problem: Refinements and Variants}.
+\newblock arXiv preprint arXiv:2104.07220, 2021.
+
+\bibitem[Jones(1982)]{Jones1982Universal}
+James~P. Jones.
+\newblock Universal diophantine equation.
+\newblock \emph{Journal of Symbolic Logic}, 47:\penalty0 549--571, 1982.
+\newblock \doi{10.2307/2273588}.
+
+\bibitem[Lucas(1878)]{Lucas1878Theorie}
+Edouard Lucas.
+\newblock Th\'eorie des fonctions num\'eriques simplement p\'eriodiques.
+\newblock \emph{American Journal of Mathematics}, 1:\penalty0 184--240, 1878.
+\newblock \doi{10.2307/2369308}.
+
+\bibitem[Matiyasevich(2006)]{Matiyasevich2006Hilbert}
+Yu.~V. Matiyasevich.
+\newblock {Hilbert's Tenth Problem: Diophantine Equations in the Twentieth
+  Century}.
+\newblock In \emph{Mathematical Events of the Twentieth Century}, pages
+  185--213. Springer, 2006.
+\newblock \doi{10.1007/3-540-29462-7_10}.
+
+\bibitem[Matiyasevich(2009)]{Matiyasevich2009Existential}
+Yuri Matiyasevich.
+\newblock {Existential arithmetization of Diophantine equations}.
+\newblock \emph{Annals of Pure and Applied Logic}, 157:\penalty0 225--233,
+  2009.
+\newblock \doi{10.1016/j.apal.2008.09.009}.
+
+\bibitem[Matiyasevich and Sun(2027)]{Matiyasevich2027Undecidability}
+Yuri Matiyasevich and Zhi-Wei Sun.
+\newblock {Undecidability on Diophantine equations over Z[i] with 20 unknowns}.
+\newblock \emph{Journal of Number Theory}, 290:\penalty0 210--219, 2027.
+\newblock \doi{10.1016/j.jnt.2026.05.009}.
+
+\bibitem[Mouret and Clune(2015)]{Mouret2015Illuminating}
+Jean-Baptiste Mouret and Jeff Clune.
+\newblock Illuminating search spaces by mapping elites.
+\newblock arXiv preprint arXiv:1504.04909, 2015.
+
+\bibitem[Nilsson and Cully(2021)]{Nilsson2021Policy}
+Olle Nilsson and Antoine Cully.
+\newblock Policy gradient assisted {MAP-Elites}.
+\newblock In \emph{Proceedings of the Genetic and Evolutionary Computation
+  Conference}, pages 866--875. ACM, 2021.
+\newblock \doi{10.1145/3449639.3459304}.
+
+\bibitem[Rojas et~al.(2026)Rojas, Vega, Jorquera, and Garcia]{Rojas2026Quality}
+Luis Rojas, Emanuel Vega, Lorena Jorquera, and Jos\'e Garcia.
+\newblock Quality--diversity and illumination algorithms in discrete
+  combinatorial domains: diversity metrics and implications for resilient
+  mining operations.
+\newblock \emph{Mathematics}, 14\penalty0 (7):\penalty0 1091, 2026.
+\newblock \doi{10.3390/math14071091}.
+
+\bibitem[Sun(2026)]{Sun2026Ten}
+Zhi-Wei Sun.
+\newblock {Ten unknowns for Hilbert's tenth problem over the integers}.
+\newblock arXiv preprint arXiv:2609.01594, 2026.
+
+\bibitem[{The bbchallenge Collaboration} et~al.(2025){The bbchallenge
+  Collaboration}, Blanchard, Briggs, Deka, Fenner, Forster, Georgiev, House,
+  Hunter, {Iijil}, Kądziołka, Kropitz, Ligocki, {mxdys}, Naściszewski,
+  {savask}, Stérin, Xu, Yuen, and
+  Zimmermann]{ThebbchallengeCollaboration2025Determination}
+{The bbchallenge Collaboration}, Justin Blanchard, Daniel Briggs, Konrad Deka,
+  Nathan Fenner, Yannick Forster, Georgi Georgiev, Matthew~L. House, Rachel
+  Hunter, {Iijil}, Maja Kądziołka, Pavel Kropitz, Shawn Ligocki, {mxdys},
+  Mateusz Naściszewski, {savask}, Tristan Stérin, Chris Xu, Jason Yuen, and
+  Théo Zimmermann.
+\newblock {Determination of the fifth Busy Beaver value}.
+\newblock arXiv preprint arXiv:2509.12337, 2025.
+
+\bibitem[Turing(1937)]{Turing1937Computable}
+A.~M. Turing.
+\newblock {On Computable Numbers, with an Application to the
+  Entscheidungsproblem}.
+\newblock \emph{Proceedings of the London Mathematical Society},
+  s2--42:\penalty0 230--265, 1937.
+\newblock \doi{10.1112/plms/s2-42.1.230}.
+
+\end{thebibliography}
