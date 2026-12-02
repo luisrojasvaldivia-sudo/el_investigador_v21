@@ -1,0 +1,139 @@
+\begin{thebibliography}{999}
+
+\bibitem[Turing(1937)]{Turing1937Computable}
+Turing, A.M.
+\newblock {On Computable Numbers, with an Application to the
+  Entscheidungsproblem}.
+\newblock {\em Proceedings of the London Mathematical Society} {\bf 1937}, {\em
+  s2--42},~230--265.
+\newblock {\url{https://doi.org/10.1112/plms/s2-42.1.230}}.
+
+\bibitem[Davis et~al.(1976)Davis, Matijasevič, and Robinson]{Davis1976Hilbert}
+Davis, M.; Matijasevič, Y.; Robinson, J.
+\newblock {Hilbert's tenth problem: Diophantine equations: positive aspects of
+  a negative solution}.
+\newblock In Proceedings of the Proceedings of Symposia in Pure Mathematics.
+  American Mathematical Society,  1976, Vol.~28, pp. 323--378.
+\newblock {\url{https://doi.org/10.1090/pspum/028.2/0432534}}.
+
+\bibitem[Matiyasevich(2006)]{Matiyasevich2006Hilbert}
+Matiyasevich, Y.V.
+\newblock {Hilbert's Tenth Problem: Diophantine Equations in the Twentieth
+  Century}. In {\em Mathematical Events of the Twentieth Century}; Springer,
+  2006; pp. 185--213.
+\newblock {\url{https://doi.org/10.1007/3-540-29462-7_10}}.
+
+\bibitem[Jones(1982)]{Jones1982Universal}
+Jones, J.P.
+\newblock Universal diophantine equation.
+\newblock {\em Journal of Symbolic Logic} {\bf 1982}, {\em 47},~549--571.
+\newblock {\url{https://doi.org/10.2307/2273588}}.
+
+\bibitem[Bayer et~al.(2025)Bayer, David, Hassler, Matiyasevich, and
+  Schleicher]{Bayer2025Diophantine}
+Bayer, J.; David, M.; Hassler, M.; Matiyasevich, Y.; Schleicher, D.
+\newblock Diophantine equations over {$\mathbb{Z}$}: universal bounds and
+  parallel formalization.
+\newblock arXiv preprint arXiv:2506.20909,  2025.
+\newblock {\url{https://doi.org/10.48550/arXiv.2506.20909}}.
+
+\bibitem[Bayer and David(2025)]{Bayer2025Formal}
+Bayer, J.; David, M.
+\newblock {A Formal Proof of Complexity Bounds on Diophantine Equations}.
+\newblock In Proceedings of the 16th International Conference on Interactive
+  Theorem Proving (ITP 2025), LIPIcs. Schloss Dagstuhl -- Leibniz-Zentrum für
+  Informatik,  2025.
+\newblock {\url{https://doi.org/10.4230/lipics.itp.2025.3}}.
+
+\bibitem[Sun(2026)]{Sun2026Ten}
+Sun, Z.W.
+\newblock {Ten unknowns for Hilbert's tenth problem over the integers}.
+\newblock arXiv preprint arXiv:2609.01594,  2026,
+  \href{http://arxiv.org/abs/2609.01594}{{\normalfont [2609.01594]}}.
+\newblock {\url{https://doi.org/10.48550/arxiv.2609.01594}}.
+
+\bibitem[Matiyasevich and Sun(2027)]{Matiyasevich2027Undecidability}
+Matiyasevich, Y.; Sun, Z.W.
+\newblock {Undecidability on Diophantine equations over Z[i] with 20 unknowns}.
+\newblock {\em Journal of Number Theory} {\bf 2027}, {\em 290},~210--219.
+\newblock {\url{https://doi.org/10.1016/j.jnt.2026.05.009}}.
+
+\bibitem[{The bbchallenge Collaboration} et~al.(2025){The bbchallenge
+  Collaboration}, Blanchard, Briggs, Deka, Fenner, Forster, Georgiev, House,
+  Hunter, {Iijil}, Kądziołka, Kropitz, Ligocki, {mxdys}, Naściszewski,
+  {savask}, Stérin, Xu, Yuen, and
+  Zimmermann]{ThebbchallengeCollaboration2025Determination}
+{The bbchallenge Collaboration}.; Blanchard, J.; Briggs, D.; Deka, K.; Fenner,
+  N.; Forster, Y.; Georgiev, G.; House, M.L.; Hunter, R.; {Iijil}.;  et~al.
+\newblock {Determination of the fifth Busy Beaver value}.
+\newblock arXiv preprint arXiv:2509.12337,  2025,
+  \href{http://arxiv.org/abs/2509.12337}{{\normalfont [2509.12337]}}.
+\newblock {\url{https://doi.org/10.48550/arxiv.2509.12337}}.
+
+\bibitem[Michel(1993)]{Michel1993Busy}
+Michel, P.
+\newblock Busy beaver competition and {Collatz}-like problems.
+\newblock {\em Archive for Mathematical Logic} {\bf 1993}, {\em 32},~351--367.
+\newblock {\url{https://doi.org/10.1007/bf01409968}}.
+
+\bibitem[Dos~Santos et~al.(2026)Dos~Santos, Veeriah, Havrilla, Bolt, Zuzic,
+  Singh, and Zahavy]{DosSantos2026Limits}
+Dos~Santos, M.; Veeriah, V.; Havrilla, A.; Bolt, A.; Zuzic, G.; Singh, S.;
+  Zahavy, T.
+\newblock {At the Limits of Computability: Steps Towards Autonomous AI
+  Discovery on the Busy Beaver Frontier}.
+\newblock arXiv preprint arXiv:2610.22603,  2026,
+  \href{http://arxiv.org/abs/2610.22603}{{\normalfont [2610.22603]}}.
+\newblock {\url{https://doi.org/10.48550/arxiv.2610.22603}}.
+
+\bibitem[Gasarch(2021)]{Gasarch2021HilbertS}
+Gasarch, W.
+\newblock {Hilbert's Tenth Problem: Refinements and Variants}.
+\newblock arXiv preprint arXiv:2104.07220,  2021,
+  \href{http://arxiv.org/abs/2104.07220}{{\normalfont [2104.07220]}}.
+\newblock {\url{https://doi.org/10.48550/arxiv.2104.07220}}.
+
+\bibitem[Lucas(1878)]{Lucas1878Theorie}
+Lucas, E.
+\newblock Th\'eorie des fonctions num\'eriques simplement p\'eriodiques.
+\newblock {\em American Journal of Mathematics} {\bf 1878}, {\em 1},~184--240.
+\newblock {\url{https://doi.org/10.2307/2369308}}.
+
+\bibitem[Mouret and Clune(2015)]{Mouret2015Illuminating}
+Mouret, J.B.; Clune, J.
+\newblock Illuminating search spaces by mapping elites.
+\newblock arXiv preprint arXiv:1504.04909,  2015.
+\newblock {\url{https://doi.org/10.48550/arXiv.1504.04909}}.
+
+\bibitem[Rojas et~al.(2026)Rojas, Vega, Jorquera, and Garcia]{Rojas2026Quality}
+Rojas, L.; Vega, E.; Jorquera, L.; Garcia, J.
+\newblock Quality--Diversity and illumination algorithms in discrete
+  combinatorial domains: diversity metrics and implications for resilient
+  mining operations.
+\newblock {\em Mathematics} {\bf 2026}, {\em 14},~1091.
+\newblock {\url{https://doi.org/10.3390/math14071091}}.
+
+\bibitem[Matiyasevich(2009)]{Matiyasevich2009Existential}
+Matiyasevich, Y.
+\newblock {Existential arithmetization of Diophantine equations}.
+\newblock {\em Annals of Pure and Applied Logic} {\bf 2009}, {\em
+  157},~225--233.
+\newblock {\url{https://doi.org/10.1016/j.apal.2008.09.009}}.
+
+\bibitem[Fontaine et~al.(2020)Fontaine, Togelius, Nikolaidis, and
+  Hoover]{Fontaine2020Covariance}
+Fontaine, M.C.; Togelius, J.; Nikolaidis, S.; Hoover, A.K.
+\newblock Covariance matrix adaptation for the rapid illumination of behavior
+  space.
+\newblock In Proceedings of the Proceedings of the 2020 Genetic and
+  Evolutionary Computation Conference. ACM,  2020, pp. 94--102.
+\newblock {\url{https://doi.org/10.1145/3377930.3390232}}.
+
+\bibitem[Nilsson and Cully(2021)]{Nilsson2021Policy}
+Nilsson, O.; Cully, A.
+\newblock Policy gradient assisted {MAP-Elites}.
+\newblock In Proceedings of the Proceedings of the Genetic and Evolutionary
+  Computation Conference. ACM,  2021, pp. 866--875.
+\newblock {\url{https://doi.org/10.1145/3449639.3459304}}.
+
+\end{thebibliography}

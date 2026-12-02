@@ -1,0 +1,71 @@
+%% Preprints.org (MDPI template), article
+\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+
+\usepackage{tabularx}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\graphicspath{{figures/}}
+
+\Title{Diophantine Size of an Open Halting Problem: Block Encodings of Antihydra and Quality--Diversity Illumination of the $(\nu,\delta)$ Grid}
+\TitleCitation{Diophantine Size of an Open Halting Problem}
+
+\newcommand{\orcidauthorA}{0009-0005-8935-7595}
+\newcommand{\orcidauthorB}{0000-0003-3126-8352}
+
+\Author{Luis Rojas-Valdivia $^{1}$\orcidA{} and Jos\'e Garc\'ia $^{1,*}$\orcidB{}}
+\AuthorNames{Luis Rojas-Valdivia and Jos\'e Garc\'ia}
+\AuthorCitation{Rojas-Valdivia, L.; Garc\'ia, J.}
+
+\address{%
+$^{1}$ \quad Escuela de Ingenier\'ia de Construcci\'on y Transporte, Pontificia Universidad Cat\'olica de Valpara\'iso, Av. Brasil 2147, Valpara\'iso 2340000, Chile; luis.rojas.v@mail.pucv.cl}
+
+\corres{Correspondence: jose.garcia@pucv.cl}
+
+\abstract{Antihydra is a six-state, two-symbol Turing machine whose halting is open. It halts exactly when the iteration $h\mapsto h+\lfloor h/2\rfloor$, started at $h=8$, has produced at some step $N$ a number of odd values equal to $(2N+1)/3$. The Davis--Putnam--Robinson--Matiyasevich theorem guarantees that this question is equivalent to the unsolvability of a Diophantine equation, but the generic route through a universal pair gives, over the natural numbers, a polynomial of degree $1.6\times10^{45}$ in nine unknowns. We ask how small the equation can be for this one machine. We give two explicit encodings with proofs. The block encoding cuts the first $N$ steps into blocks of one to four steps; each block costs one unknown in $\N$ and one constraint of degree $2^m$, and the system is solvable in $\N$ if and only if the machine halts at rule step $N$. The horizon-free encoding has nine unknowns, two exponentials and two binomial coefficients, and it is sound for every starting value. The design choices of the block encoding form a finite combinatorial space, and we measure the trade-off between the number of unknowns $\nu$ and the degree $\delta$ by expanding every feasible design at $N=7$ (4360 of 4368) and by comparing MAP-Elites, random search and greedy ascent at $N=10$ under two budget accountings with Holm-adjusted tests. The smallest system at $N=7$ has 61 monomials with $(\nu,\delta)=(10,4)$; three unknowns suffice at degree 16. A coin-flip model of the parities reproduces the published halting-probability exponent of Antihydra to the last digit and the halting fraction of the hydra family to three decimals. Every size reported was checked by a numerical witness on an instance that halts at the same horizon.}
+
+\keyword{Hilbert's tenth problem; Busy Beaver; Antihydra; Diophantine representation; universal pairs; quality--diversity; MAP-Elites; Collatz-like problems}
+
+\begin{document}
+
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_encodings}
+\input{sections/04_methods}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusions}
+
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, L.R.-V. and J.G.; methodology, J.G.; software, L.R.-V.; validation, L.R.-V.; formal analysis, L.R.-V.; writing---original draft preparation, L.R.-V.; writing---review and editing, J.G. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\dataavailability{The code, the exhaustive $N=7$ data set, the evaluation caches, the search traces and the scripts that produce every table and figure are available at \url{https://github.com/luisrojasvaldivia-sudo/el_investigador_v21} (folder \texttt{127\_Gilbert\_Turing/antihydra-diophantine}, MIT licence). The transition table and the rule of Antihydra are those published by the bbchallenge collaboration.}
+
+\acknowledgments{Symbolic computations used SymPy 1.14; the search and the surrogate used NumPy, SciPy and scikit-learn; figures were produced with Matplotlib. A large language model (Claude, Anthropic) was used as a programming and drafting assistant under the direction of the authors, who checked every equation, proof and number and who are responsible for the content.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{bibliography/references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}
