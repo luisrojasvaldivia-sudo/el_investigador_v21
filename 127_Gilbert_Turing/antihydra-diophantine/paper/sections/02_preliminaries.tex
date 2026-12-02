@@ -1,0 +1,22 @@
+\section{Preliminaries and problem statement}\label{sec:prelim}
+
+\paragraph{Antihydra.} The machine has the transition table \texttt{1RB1RA\_0LC1LE\_1LD1LC\_1LA0LB\_1LF1RE\_---0RA}. The bbchallenge wiki shows that from the blank tape it reaches, in eleven steps, a configuration described by two integers, and that from then on its behaviour is captured by the following rule: start with $h_0=8$ and a counter $c_0=0$; at each step, if $h$ is even add 2 to $c$, otherwise subtract 1; then replace $h$ by $h+\lfloor h/2\rfloor$. The machine halts if and only if $c$ reaches $-1$ \citep{ThebbchallengeCollaboration2025Determination}. The wiki reports simulations up to $2^{38}$ rule steps without halting and a heuristic halting probability of about $10^{-28\,723\,042\,565}$; we reproduce the first $3\times10^{5}$ steps in Section~\ref{sec:results}.
+
+\paragraph{Notation.} Write $h_k=2q_k+r_k$ with $q_k\in\N$ and $r_k\in\{0,1\}$. Then
+\begin{equation}
+h_{k+1}=h_k+\lfloor h_k/2\rfloor = 3q_k+r_k ,
+\qquad c_N = 2E_N-O_N,\qquad O_N=\sum_{k<N} r_k,\quad E_N=N-O_N .
+\label{eq:rule}
+\end{equation}
+Because $c$ moves by $+2$ or $-1$, the first time it becomes negative it equals $-1$. Hence
+\begin{equation}
+\text{Antihydra halts}\iff \exists N\ge1:\ 2N-3O_N+1=0 .
+\label{eq:halt}
+\end{equation}
+Equation~\eqref{eq:halt} forces $N\equiv1\pmod 3$ at any halting time.
+
+\paragraph{The hydra family.} The same rule started at an arbitrary $h_0\ge1$ defines a family of instances. Many of them halt quickly (every odd $h_0$ halts at $N=1$; $h_0=6$ halts at $N=4$, $h_0=10$ at $N=7$, $h_0=30$ at $N=10$), which gives us instances with a known halting time at every horizon $N\equiv1\pmod3$ that we need. We use them to check soundness of each encoding numerically: the witness built from the trajectory must satisfy every equation.
+
+\paragraph{Size of a Diophantine system.} For a finite system $P_1=\dots=P_s=0$ of polynomials with integer coefficients in unknowns ranging over $\N$ we record four numbers: the number of unknowns $\nu$, the degree $\delta=\max_i\deg P_i$, the total number of monomials $\sum_i|\operatorname{supp}P_i|$ and the bit length of the largest coefficient. A system can always be turned into one equation by $\sum_i P_i^2=0$, which keeps $\nu$ and doubles $\delta$; we treat this \emph{aggregation} as a design choice and report both forms.
+
+\paragraph{Universal pairs.} A pair $(\nu,\delta)$ is universal over $\N$ (resp.\ $\Z$) if every recursively enumerable set has a Diophantine representation with at most $\nu$ unknowns and degree at most $\delta$ \citep{Jones1982Universal,Bayer2025Diophantine}. A universal pair gives, for \emph{every} machine, a representation of that size; our question is the converse one, namely how small a representation can be for \emph{one} machine whose halting is open.

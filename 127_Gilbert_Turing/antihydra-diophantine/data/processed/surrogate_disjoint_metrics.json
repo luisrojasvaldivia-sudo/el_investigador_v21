@@ -1,0 +1,9 @@
+{
+ "n_disjoint": 1000,
+ "holdout_N10": {
+  "n_test": 300,
+  "r2": 0.5181306947467026,
+  "mae_log10": 0.14303527529885868
+ },
+ "overlap_with_search_cache": 376
+}

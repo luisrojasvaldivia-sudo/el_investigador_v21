@@ -1,0 +1,12 @@
+Surrogate-assisted MAP-Elites at $N=10$ (five candidates per slot, 80 charged evaluations, seeds 50--69; Table~\ref{tab:qdsurr}) finds smaller systems than plain MAP-Elites on the same seeds (102 against 116.5 monomials, Holm-adjusted $p=0.0014$, smaller in 18 of 20 seeds), with no detectable difference in QD-score ($83.2$ against $86.1$, $p=0.25$) and a lower coverage that does not survive the correction ($30$ against $33$ cells, adjusted $p=0.076$). Of the 1648 designs that these forty runs expanded for the first time, 93 (5.6\%) happened to be in the surrogate's training set; the training set was drawn with seeds 100--199 and shares nothing else with the runs. The surrogate ranks candidates by predicted fitness alone, so it steers proposals toward the dense low-monomial region and away from the cells that illumination is meant to fill; a descriptor-aware acquisition rule is the obvious repair, and we did not test one.
+
+\begin{table}[H]
+\caption{$N=10$, surrogate-assisted against plain MAP-Elites, genotype accounting, budget 80, seeds 50--69. Median [Q1, Q3]; Holm-adjusted Wilcoxon $p$-values over the three tests.}
+\label{tab:qdsurr}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular}{lccc}\toprule
+searcher & QD-score & coverage & best monomials\\\midrule
+MAP-Elites & 86.1 [82, 95] & 33.0 [32, 36] & 116.5 [109, 119]\\
+MAP-Elites + surrogate & 83.2 [78, 93] ($p=0.25$) & 30.0 [28, 33] ($p=0.076$) & 102.0 [98, 106] ($p=0.0014$)\\
+\bottomrule\end{tabular}}
+\end{table}

@@ -1,0 +1,73 @@
+\section{Two encodings of hydra halting}\label{sec:enc}
+
+\subsection{Block encoding with horizon $N$}\label{sec:block}
+
+Fix a horizon $N$ and a composition $N=m_1+\dots+m_B$ with $1\le m_b\le4$. Block $b$ covers $m_b$ consecutive steps starting from the value $h$ current at its beginning. Write $h=2^{m}p+e$ with $p\in\N$ and $0\le e<2^{m}$, $m=m_b$.
+
+\begin{lemma}[residue dynamics]\label{lem:residue}
+Let $h=2^m p+e$ with $0\le e<2^m$ and define $e_0=e$, $e_{i+1}=e_i+\lfloor e_i/2\rfloor$. For $i<m$ the value after $i$ steps is $h_i=3^i2^{m-i}p+e_i$ and $h_i\equiv e_i\pmod 2$. After $m$ steps $h_m=3^m p+F_m(e)$ and the number of odd values among $h_0,\dots,h_{m-1}$ is $G_m(e)$, where $F_m(e)=e_m$ and $G_m(e)=\sum_{i<m}(e_i\bmod 2)$.
+\end{lemma}
+\begin{proof}
+Induction on $i$. For $i<m$ the term $3^i2^{m-i}p$ is even, so $\lfloor h_i/2\rfloor=3^i2^{m-i-1}p+\lfloor e_i/2\rfloor$ and $h_{i+1}=3^{i+1}2^{m-i-1}p+e_{i+1}$; the parity of $h_i$ is that of $e_i$ for the same reason.
+\end{proof}
+
+$F_m$ and $G_m$ are functions on the finite set $\{0,\dots,2^m-1\}$; let $\tilde F_m,\tilde G_m\in\Q[e]$ be their Lagrange interpolants of degree at most $2^m-1$ and $L_m\in\N$ the least common denominator of their coefficients, so that $L_m\tilde F_m, L_m\tilde G_m\in\Z[e]$. For $m=1$: $L_1=1$, $\tilde F_1=\tilde G_1=e$. For $m=2$: $L_2=6$, $6\tilde F_2=-3e^3+15e^2-6e$, $6\tilde G_2=4e^3-21e^2+29e$. For $m=3$ and $m=4$ the scales are $L_3=5040$ and $L_4=15!$, with coefficients of up to 55 bits (computed symbolically; file \texttt{src/antidio/encoding.py}).
+
+\begin{definition}[block system]\label{def:block}
+Fix the composition, a flag $s_b\in\{0,1\}$ (\emph{substitute}) for each block, and a counter style. The system $\Sigma$ is built as follows. Start with the expression $h\gets h_0$. For $b=1,\dots,B$ with $m=m_b$: introduce the unknown $p_b$, set $e_b:=h-2^m p_b$, add the \emph{residue constraint}
+\begin{equation}
+\prod_{v=0}^{2^m-1}\bigl(e_b-v\bigr)=0 ,
+\label{eq:residue}
+\end{equation}
+and let $h^{+}:=3^m p_b+\tilde F_m(e_b)$. If $s_b=1$ or $b=B$, continue with the expression $h\gets h^{+}$; otherwise introduce a fresh unknown $h_b$ with the linear equation $L_m h_b=L_m h^{+}$ and continue with $h\gets h_b$. With the \emph{sum} counter add the single equation $2N-3\sum_b\tilde G_{m_b}(e_b)+1=0$; with the \emph{running} counter introduce unknowns $s_1,\dots,s_B$ and the equations $s_b=s_{b-1}+3m_b-3\tilde G_{m_b}(e_b)$ ($s_0=0$) and $s_B=N-1$. Finally multiply each equation by the least common denominator of its coefficients, so that $\Sigma\subset\Z[\text{unknowns}]$.
+\end{definition}
+
+\begin{proposition}[soundness and completeness]\label{prop:block}
+Let $h_0\ge1$. The system $\Sigma$ of Definition~\ref{def:block} has a solution in $\N$ if and only if the hydra iteration started at $h_0$ has $c_N=-1$, that is, it halts at step $N$ (with $N$ the first time $c<0$).
+\end{proposition}
+\begin{proof}
+($\Leftarrow$) Let $h_0,h_1,\dots$ be the trajectory. Set $p_b=\lfloor h_{k_b}/2^{m_b}\rfloor$ where $k_b$ is the first step of block $b$; then $e_b=h_{k_b}\bmod 2^{m_b}$ satisfies \eqref{eq:residue}. By Lemma~\ref{lem:residue}, $3^{m_b}p_b+\tilde F_{m_b}(e_b)=h_{k_{b+1}}$, so the linking equations hold with $h_b=h_{k_{b+1}}$, and $\tilde G_{m_b}(e_b)$ is the number of odd values in the block; the counter equations then say $2N-3O_N+1=0$, i.e.\ $c_N=-1$. The running counters $s_b=c_{k_{b+1}}+k_{b+1}$ are non-negative because $c_k\ge -1$ before halting and $k\ge1$.
+
+($\Rightarrow$) Take any solution in $\N$. Constraint \eqref{eq:residue} forces $e_b\in\{0,\dots,2^{m_b}-1\}$, so $(p_b,e_b)$ is the unique Euclidean division of the current value $h$ by $2^{m_b}$ (here we use $p_b\ge0$: over $\Z$ the division would not be unique). By Lemma~\ref{lem:residue} the next value is $3^{m_b}p_b+F_{m_b}(e_b)$, and on the range of $e_b$ the interpolant agrees with $F_{m_b}$; the same holds for $G_{m_b}$. Hence, by induction over the blocks, $h$ follows the true trajectory and $\sum_b\tilde G_{m_b}(e_b)=O_N$. The counter equation gives $2N-3O_N+1=0$. Since $c$ only decreases by one at a time, $c_N=-1$ implies that $N$ is the first index with $c<0$, so the machine halts exactly at step $N$. Multiplying equations by positive integers does not change the solution set.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:block} is about one horizon. Halting at \emph{some} time is the disjunction over $N\equiv1\pmod 3$, which no single polynomial of bounded size captures without the positional device of Section~\ref{sec:expdio}. The bounded family is nevertheless the object that the $(\nu,\delta)$ grid of \citet{Gasarch2021HilbertS} measures, and its size as a function of $N$ is what Section~\ref{sec:results} reports.
+\end{remark}
+
+\begin{proposition}[closed-form size]\label{prop:size}
+For a genotype with $B$ blocks, flags $s_b$ and counter style $\kappa\in\{\mathrm{sum},\mathrm{running}\}$,
+\begin{equation}
+\nu = B + \#\{b<B: s_b=0\} + B\,[\kappa=\mathrm{running}],
+\qquad
+\delta = \max_b \bigl(2^{m_b} d_b\bigr)\cdot 2^{[\mathrm{aggregate}]},
+\label{eq:size}
+\end{equation}
+where $d_b$ is the degree of the expression $h$ entering block $b$: $d_1=0$ is treated as $1$, and $d_{b+1}=(2^{m_b}-1)\max(d_b,1)$ if $s_b=1$ (for $m_b=1$ the factor is $1$), $d_{b+1}=1$ otherwise.
+\end{proposition}
+\begin{proof}
+Each block adds $p_b$; each non-substituted block except the last adds $h_b$; the running counter adds one $s_b$ per block. The residue constraint \eqref{eq:residue} has degree $2^{m_b}\deg e_b$ and $\deg e_b=\max(d_b,1)$; the linking and counter equations have degree $(2^{m_b}-1)\max(d_b,1)\le 2^{m_b}\max(d_b,1)$; aggregation squares every equation.
+\end{proof}
+Formula~\eqref{eq:size} was checked against the symbolic expansion on all 4\,368 feasible genotypes at $N=7$ and on 112 random genotypes at $N\in\{3,5,8,12\}$ with no discrepancy; it is what makes the search cheap, since infeasible designs (predicted $\delta>16$) are rejected without expanding anything.
+
+\subsection{Horizon-free exponential-Diophantine encoding}\label{sec:expdio}
+
+Let $m=N+1+\lceil\log_2(h_0+1)\rceil$ and $B=2^m$. Encode the first $N$ quotients and parities positionally:
+\begin{equation}
+Q=\sum_{k<N}q_kB^k,\qquad R=\sum_{k<N}r_kB^k,\qquad H=\sum_{k\le N}h_kB^k .
+\end{equation}
+
+\begin{proposition}[horizon-free encoding]\label{prop:expdio}
+The hydra iteration started at $h_0$ halts if and only if there exist $N,B,B_N,H,Q,R,h_N,O,t\in\N$ with
+\begin{align}
+B&=2^{\,m},\qquad B_N=B^{N}, \tag{X}\\
+H&=2Q+R+h_NB_N, \qquad H=h_0+B\,(3Q+R), \tag{D}\\
+\binom{M_1}{R}&\equiv1,\qquad \binom{(B/4-1)M_1}{Q}\equiv1 \pmod 2,\qquad M_1=\frac{B_N-1}{B-1}, \tag{M}\\
+R&=t(B-1)+O,\qquad O\le N,\qquad 2N-3O+1=0 . \tag{C}
+\end{align}
+\end{proposition}
+\begin{proof}
+By Lucas' theorem \citep{Lucas1878Theorie}, $\binom{a}{b}$ is odd if and only if every binary digit of $b$ is at most the corresponding digit of $a$. $M_1$ has base-$B$ digits all equal to $1$, so the first condition in (M) says that every base-$B$ digit of $R$ is $0$ or $1$; the second says that every base-$B$ digit of $Q$ is below $B/4$. Hence the digits of $2Q+R$ are $2q_k+r_k<B/2+1$ and those of $3Q+R$ are $3q_k+r_k<3B/4+1$, both below $B$: no carry occurs in (D). Comparing digits in the second equation of (D): digit $0$ gives $2q_0+r_0=h_0$, and digit $k+1$ gives $2q_{k+1}+r_{k+1}=3q_k+r_k$ for $k<N-1$; the first equation of (D) identifies the digits of $H$ below $N$ with $2q_k+r_k$ and leaves the top digit free. Therefore $h_k:=2q_k+r_k$ follows the rule \eqref{eq:rule} with $r_k$ the parity of $h_k$. Since $\sum r_k\le N<B-1$, (C) forces $O=\sum_{k<N}r_k$, and the last equation is \eqref{eq:halt}. Conversely, the trajectory satisfies every equation: $h_k\le h_0(3/2)^k<2^{m-2}$ for $k\le N$ by the choice of $m$, so all digits are in range, and the mask conditions hold by construction.
+\end{proof}
+
+The system has nine unknowns, two exponentials and two binomial coefficients; $m$ is a linear function of $N$. We verified it numerically on the $1\,853$ hydra instances with $h_0\le3000$ that halt, with halting times $1\le N\le 73$ (Section~\ref{sec:results}): all equations vanish and both Lucas conditions hold; for $N=1$ the binomial parities were also computed directly. Converting (X) and (M) into polynomial equations is standard \citep{Matiyasevich2009Existential,Jones1982Universal} but each exponential and each binomial coefficient costs additional unknowns and a large degree; we do not carry out that step here, and we state in Section~\ref{sec:discussion} what it would take.
